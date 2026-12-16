@@ -3,6 +3,7 @@ import QRCode from 'qrcode';
 import {
   AlertTriangle,
   ArrowLeft,
+  Award,
   Check,
   ChevronDown,
   ChevronUp,
@@ -31,6 +32,7 @@ import {
   toggleVotingStatus,
 } from '../api';
 import type { AdminResultsResponse } from '../types';
+import { CertificateStudio } from './CertificateStudio';
 import { NomineeAvatar } from './NomineeAvatar';
 
 interface AdminPanelProps {
@@ -55,7 +57,7 @@ export function AdminPanel({ onBackToVoting }: AdminPanelProps) {
   const [togglingStatus, setTogglingStatus] = useState(false);
 
   const [activeTab, setActiveTab] = useState<
-    'categories' | 'participants' | 'ballots'
+    'categories' | 'participants' | 'ballots' | 'certificates'
   >('categories');
   const [expandedCats, setExpandedCats] = useState<Record<string, boolean>>({});
   const [expandedBallots, setExpandedBallots] = useState<Record<string, boolean>>({});
@@ -472,6 +474,19 @@ export function AdminPanel({ onBackToVoting }: AdminPanelProps) {
           <FileText className="w-4 h-4" />
           <span>Respostas ({results?.totalBallots ?? 0})</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('certificates')}
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer ${
+            activeTab === 'certificates'
+              ? 'gold-gradient text-[#171209]'
+              : 'bg-[#16120e] text-[#b8aa92] border border-[#d4af37]/15'
+          }`}
+        >
+          <Award className="w-4 h-4" />
+          <span>Certificados</span>
+        </button>
       </div>
 
       {/* Tab 1: Categories */}
@@ -737,6 +752,11 @@ export function AdminPanel({ onBackToVoting }: AdminPanelProps) {
             })
           )}
         </div>
+      )}
+
+      {/* Tab 4: Certificates */}
+      {activeTab === 'certificates' && results && (
+        <CertificateStudio categories={results.categories} />
       )}
 
       {/* QR Code Modal */}
