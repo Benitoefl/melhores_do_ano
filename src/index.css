@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0907;
+    color: #f5efe6;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.gala-spotlight {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(168, 125, 32, 0.08), transparent 70%),
+    #0b0907;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #f3d97d 0%, #d4af37 48%, #b38728 100%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #faeaab 0%, #d4af37 55%, #b88b26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step {
+  animation: fadeSlideUp 220ms ease-out;
+}

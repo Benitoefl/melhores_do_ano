@@ -1,0 +1,19 @@
+Coloque nesta pasta (public/participantes/) as fotos dos participantes em formato .png com o nome todo em minúsculo:
+
+- auricelio.png
+- batista.png
+- benito.png
+- brenda.png
+- direne.png
+- edson.png
+- elis.png
+- elson.png
+- izabel.png
+- juan.png
+- junior.png
+- larissa.png
+- lucia.png
+- neiva.png
+- yasmin.png
+
+Se alguma foto ainda não existir, o site mostra automaticamente as iniciais da pessoa no lugar.
